@@ -5,7 +5,7 @@ from modelo import estimar_risco
 def test_health_200():
     resposta = app.test_client().get("/health")
     assert resposta.status_code == 200
-    assert resposta.get_json() == {"status": "ok", "aluno_id": "aluno-0000"}
+    assert resposta.get_json() == {"status": "ok", "aluno_id": "aluno-7644"}
 
 
 def test_entrada_invalida_400():
