@@ -6,7 +6,7 @@ def test_health_confirma_status_e_identificador():
 
     assert resposta.status_code == 200
     assert resposta.get_json()["status"] == "ok"
-    assert resposta.get_json()["aluno_id"] == "aluno-0000"
+    assert resposta.get_json()["aluno_id"] == "aluno-7644"
 
 
 def test_put_sem_nome_retorna_400():
