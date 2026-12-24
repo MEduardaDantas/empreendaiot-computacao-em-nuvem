@@ -1,0 +1,20 @@
+name: CI-Nuvem
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  validar-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: python -m pip install -r requirements.txt pytest
+      - name: Testar API com pytest
+        run: python -m pytest -v
