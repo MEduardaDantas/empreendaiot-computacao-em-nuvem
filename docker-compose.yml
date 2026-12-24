@@ -1,0 +1,23 @@
+services:
+  pipeline:
+    image: projeto-nuvem:7644-v1
+    build: .
+    environment:
+      IOT_DB: /dados/iot.sqlite
+    volumes:
+      - dados:/dados
+    command: ["sh", "-ec", "if [ ! -e /dados/inicializado ]; then python pipeline.py simular; touch /dados/inicializado; fi; python pipeline.py processar"]
+  api:
+    image: projeto-nuvem:7644-v1
+    container_name: projeto-api-7644
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
+    environment:
+      IOT_DB: /dados/iot.sqlite
+    volumes:
+      - dados:/dados:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+volumes:
+  dados:

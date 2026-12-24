@@ -5,3 +5,6 @@ __pycache__/
 .env
 .env.*
 evidencias/
+*.sqlite
+resposta-400.json
+resumo.json
